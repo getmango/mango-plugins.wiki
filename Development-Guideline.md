@@ -1,6 +1,6 @@
 First of all, thank you for your interest in contributing! Please read this guideline carefully before you start working on your plugin.
 
-Your plugin folder should follow the following structure
+Your plugin folder should have the following structure
 
 ```
 .
@@ -11,9 +11,9 @@ Your plugin folder should follow the following structure
 
 ## `index.js`
 
-Thanks to [Duktape](https://github.com/svaarala/duktape) and [duktape.cr](https://github.com/jessedoyle/duktape.cr), the plugins can be written in simple JavaScript. The `index.js` file defines the logic of the plugin. However, due to some technical limitations, there's no ES6 syntax support ([duktape#2261](https://github.com/svaarala/duktape/issues/2261)), and you cannot `require` other modules in your script ([duktape.cr#55](https://github.com/jessedoyle/duktape.cr/issues/55)).
+Thanks to [Duktape](https://github.com/svaarala/duktape) and [duktape.cr](https://github.com/jessedoyle/duktape.cr), the plugins can be written in simple JavaScript. The `index.js` file defines the logic of the plugin. Unfortunately, due to some technical limitations, there's no ES6 syntax support ([duktape#2261](https://github.com/svaarala/duktape/issues/2261)), and you cannot `require` other modules in your script ([duktape.cr#55](https://github.com/jessedoyle/duktape.cr/issues/55)).
 
-The JS script should at least define three functions: `search(query)`, `selectChapter(id)` and `nextPage()`. We will go through them one by one.
+The JS script should define three functions: `search(query)`, `selectChapter(id)` and `nextPage()`. We will go through them in detail here.
 
 ### `search(query)`
 
@@ -40,7 +40,7 @@ return JSON.stringify({
 });
 ```
 
-Note that the chapter objects can contain other options fields like time uploaded and languages, and these fields will be displayed in the table on the download page.
+Note that the chapter objects can contain other optional fields like time uploaded and the translation groups, and these fields will be displayed in the table on the download page.
 
 ### `selectChapter(id)`
 
@@ -77,7 +77,7 @@ Mango provides some helper functions for you to use in your plugin script. They 
 
 - `mango.get(url)`
 
-This function sents a GET request to `url`, and optionally you can pass in a second parameter `headers`. It returns an object with the following fields: `body`, `status_code` and `headers`.
+This function sents a GET request to `url`, and optionally you can pass in a second parameter `headers`. It returns an object with the following fields: `body`, `status_code`, and `headers`.
 
 Example:
 
@@ -98,7 +98,7 @@ mango.get('https://github.com');
 
 - `mango.css(html, selector)`
 
-This function applies the CSS `selector` and returns an array of matches HTML elements. An empty array is returned when no match is found. 
+This function applies the CSS `selector` and returns an array of matched HTML elements. An empty array is returned when no match is found. 
 
 Example:
 
@@ -141,9 +141,9 @@ This function raises an exception with error message `msg` in the upstream Cryst
 
 ## `info.json`
 
-This JSON file contains the metadata of the plugin. It must contain the following fields: `id`, `title`, `placeholder` and `wait_seconds`.
+This JSON file contains the metadata of the plugin. It must contain the following fields: `id`, `title`, `placeholder`, and `wait_seconds`.
 
-- `id`: The ID of the plugin. It should contain only alphanumerical characters and underlines. In principle it should be identical to the plugin folder name.
-- `title`: The human-readable title of the Plugin.
+- `id`: The ID of the plugin. It should contain only alphanumerical characters and underlines. In principle, it should be identical to the plugin folder name.
+- `title`: The human-readable title of the plugin.
 - `placeholder`: The placeholder text to be displayed on the input field on the plugin download page.
-- `wait_seconds`: The number of seconds to wait between before downloading the next page.
+- `wait_seconds`: The number of seconds to wait before downloading the next page.
