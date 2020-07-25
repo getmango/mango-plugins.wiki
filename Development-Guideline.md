@@ -135,6 +135,23 @@ mango.attribute('<a href="https://github.com">Click Me<a>', 'href');
 "https://github.com"
 ```
 
+- `mango.storage(key, val)`
+
+This function can be used to store and retrieve key/value pairs. The data is stored in `storage.json` in your plugin folder, and Mango will not modify its content.
+
+Usage:
+
+```js
+// This stores the login token
+mango.storage('login-token', '9fa35e3588c15bf4cc13ee1f4d5043ab');
+
+// This retrieves the login token
+var token = mango.storage('login-token');
+
+// If the key does not exist, the function returns `undefined`
+mango.storage('heyo') // undefined
+```
+
 - `mango.raise(msg)`
 
 This function raises an exception with error message `msg` in the upstream Crystal method.
