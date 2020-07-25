@@ -149,7 +149,7 @@ mango.storage('login-token', '9fa35e3588c15bf4cc13ee1f4d5043ab');
 var token = mango.storage('login-token');
 
 // If the key does not exist, the function returns `undefined`
-mango.storage('heyo') // undefined
+mango.storage('heyo'); // undefined
 ```
 
 - `mango.raise(msg)`
