@@ -9,13 +9,13 @@ Your plugin folder should follow the following structure
 └── README.md
 ```
 
-### `index.js`
+## `index.js`
 
 Thanks to [Duktape](https://github.com/svaarala/duktape) and [duktape.cr](https://github.com/jessedoyle/duktape.cr), the plugins can be written in simple JavaScript. The `index.js` file defines the logic of the plugin. However, due to some technical limitations, there's no ES6 syntax support ([duktape#2261](https://github.com/svaarala/duktape/issues/2261)), and you cannot `require` other modules in your script ([duktape.cr#55](https://github.com/jessedoyle/duktape.cr/issues/55)).
 
 The JS script should at least define three functions: `search(query)`, `selectChapter(id)` and `nextPage()`. We will go through them one by one.
 
-#### `search(query)`
+### `search(query)`
 
 The function is called by Mango when the user searches something on the plugin download page (`/download/plugins`), and `query` is a string containing the user's input.
 
@@ -42,7 +42,7 @@ return JSON.stringify({
 
 Note that the chapter objects can contain other options fields like time uploaded and languages, and these fields will be displayed in the table on the download page.
 
-#### `selectChapter(id)`
+### `selectChapter(id)`
 
 This function is called by Mango when it starts to download a chapter with `id`. It should return a JSON stringified object with two fields: `title` and `pages`. `title` is the title of the chapter to be downloaded, and `pages` is the number of images in the chapter.
 
@@ -55,7 +55,7 @@ return JSON.stringify({
 });
 ```
 
-#### `nextPage()`
+### `nextPage()`
 
 This function is called by Mango when it starts to download a page of the selected chapter. It should return a JSON stringified object with two fields: `url` and `filename`. `url` is the URL to the image file, and `filename` is the filename of the image to be downloaded. Optionally, you can add the third field `headers`, which is an object representing the headers to use when downloading the image.
 
@@ -71,7 +71,7 @@ return JSON.stringify({
 });
 ```
 
-#### Helper Functions
+### Helper Functions
 
 Mango provides some helper functions for you to use in your plugin script. They can be accessed from the `mango` object.
 
@@ -138,3 +138,12 @@ mango.attribute('<a href="https://github.com">Click Me<a>', 'href');
 - `mango.raise(msg)`
 
 This function raises an exception with error message `msg` in the upstream Crystal method.
+
+## `info.json`
+
+This JSON file contains the metadata of the plugin. It must contain the following fields: `id`, `title`, `placeholder` and `wait_seconds`.
+
+- `id`: The ID of the plugin. It should contain only alphanumerical characters and underlines. In principle it should be identical to the plugin folder name.
+- `title`: The human-readable title of the Plugin.
+- `placeholder`: The placeholder text to be displayed on the input field on the plugin download page.
+- `wait_seconds`: The number of seconds to wait between before downloading the next page.
