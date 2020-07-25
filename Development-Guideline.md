@@ -75,7 +75,7 @@ return JSON.stringify({
 
 Mango provides some helper functions for you to use in your plugin script. They can be accessed from the `mango` object.
 
-- `mango.get(url)`
+- `mango.get(url, [headers])`
 
 This function sents a GET request to `url`, and optionally you can pass in a second parameter `headers`. It returns an object with the following fields: `body`, `status_code`, and `headers`.
 
@@ -135,7 +135,7 @@ mango.attribute('<a href="https://github.com">Click Me<a>', 'href');
 "https://github.com"
 ```
 
-- `mango.storage(key, val)`
+- `mango.storage(key, [val])`
 
 This function can be used to store and retrieve key/value pairs. The data is stored in `storage.json` in your plugin folder, and Mango will not modify its content.
 
