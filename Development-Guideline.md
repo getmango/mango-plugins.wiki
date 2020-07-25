@@ -79,6 +79,62 @@ Mango provides some helper functions for you to use in your plugin script. They 
 
 This function sents a GET request to `url`, and optionally you can pass in a second parameter `headers`. It returns an object with the following fields: `body`, `status_code` and `headers`.
 
+Example:
+
+```js
+mango.get('https://github.com');
+
+// returns the following object
+{
+  status_code: 200,
+  body: "<!DOCTYPE html><html lang=\"en\"> ... </html>",
+  headers: {
+    "content-type": "text/html; charset=utf-8",
+    "server":"GitHub.com",
+    // ...
+  }
+}
+```
+
 - `mango.css(html, selector)`
 
-This function 
+This function applies the CSS `selector` and returns an array of matches HTML elements. An empty array is returned when no match is found. 
+
+Example:
+
+```js
+mango.css('<ul><li>A</li><li>B</li><li>C</li></ul>', 'li');
+
+// returns the following array
+["<li>A</li>", "<li>B</li>", "<li>C</li>"]
+```
+
+- `mango.text(html)`
+
+This function returns the inner text of `html`. An empty string is returned when the HTML contains no text.
+
+Example:
+
+```js
+mango.text('<a href="https://github.com">Click Me<a>');
+
+// returns the following string
+"Click Me"
+```
+
+- `mango.attribute(html, attr)`
+
+This function returns the `attr` attribute of the outmost node. If no matched attribute is found, it returns `undefined`.
+
+Example:
+
+```js
+mango.attribute('<a href="https://github.com">Click Me<a>', 'href');
+
+// returns the following string
+"https://github.com"
+```
+
+- `mango.raise(msg)`
+
+This function raises an exception with error message `msg` in the upstream Crystal method.
