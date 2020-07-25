@@ -1,0 +1,1 @@
+First of all, thank you for your interest in contributing! Please read this guideline carefully before you start working on your plugin.
