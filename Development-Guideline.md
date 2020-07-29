@@ -13,9 +13,9 @@ Your plugin folder should have the following structure
 
 Thanks to [Duktape](https://github.com/svaarala/duktape) and [duktape.cr](https://github.com/jessedoyle/duktape.cr), the plugins can be written in simple JavaScript. The `index.js` file defines the logic of the plugin. Unfortunately, due to some technical limitations, there's no ES6 syntax support ([duktape#2261](https://github.com/svaarala/duktape/issues/2261)), and you cannot `require` other modules in your script ([duktape.cr#55](https://github.com/jessedoyle/duktape.cr/issues/55)).
 
-The JS script should define three functions: `search(query)`, `selectChapter(id)` and `nextPage()`. We will go through them in detail here.
+The JS script should define three functions: `listChapters(query)`, `selectChapter(id)` and `nextPage()`. We will go through them in detail here.
 
-### `search(query)`
+### `listChapters(query)`
 
 The function is called by Mango when the user searches something on the plugin download page (`/download/plugins`), and `query` is a string containing the user's input.
 
