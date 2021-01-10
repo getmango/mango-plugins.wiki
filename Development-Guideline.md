@@ -96,9 +96,9 @@ mango.get('https://github.com');
 }
 ```
 
-- `mango.post(url, [headers])`
+- `mango.post(url, body, [headers])` (Mango version > v0.18.0)
 
-This function sends a POST request to `url`. The request `body` can be defined with the second parameter, the third parameter `headers` is optional. It returns an object with the following fields: `body`, `status_code`, and `headers`.
+This function sends a POST request to `url`. The request `body` can be defined with the second parameter, and the third parameter `headers` is optional. It returns an object with the following fields: `body`, `status_code`, and `headers`.
 
 Example:
 
