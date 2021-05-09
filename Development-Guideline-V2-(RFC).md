@@ -1,3 +1,17 @@
+First of all, thank you for your interest in contributing! Please read this guideline carefully before you start working on your plugin.
+
+Your plugin folder should have the following structure
+
+```
+.
+├── index.js
+├── info.json
+└── README.md
+```
+
+Thanks to [Duktape](https://github.com/svaarala/duktape) and [duktape.cr](https://github.com/jessedoyle/duktape.cr), the plugins can be written in simple JavaScript. The `index.js` file defines the logic of the plugin. Unfortunately, due to some technical limitations, there's no ES6 syntax support ([duktape#2261](https://github.com/svaarala/duktape/issues/2261)), and you cannot `require` other modules in your script ([duktape.cr#55](https://github.com/jessedoyle/duktape.cr/issues/55)).
+
+
 ## Types
 
 A type is a JavaScript object with required and optional properties. Here we define some types that will be used through out this documentation.
