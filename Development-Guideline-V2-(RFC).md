@@ -45,7 +45,7 @@ A downloadable chapter in your plugin.
 |language|string|||
 |tags|Array\<string\>|||
 
-Note that the chapter ID must be universally unique within your plugin. You can't have two chapters (even in different manga) with the same ID.
+**NOTE**: The chapter ID must be universally unique within your plugin. You can't have two chapters (even in different manga) with the same ID.
 
 `Page`
 
@@ -220,5 +220,28 @@ And optionally you can define the following functions
 
 - `newChapters(manga_id: string, after_timestamp: number): Array<Chapter>`
 
-Note that the returned values from these functions must be JSON stringified. We will now go through the functions in detail here.
+**NOTE**: The returned values from these functions must be JSON stringified. 
 
+We will now go through the functions in detail here.
+
+### `searchManga(query: string): Array<Manga>`
+
+This function is called by Mango when the user searches something on the download page of your plugin, and `query` is a string containing the user's input. It should return a JSON stringified array of `Manga` matching the query. If no matching manga is found, return a stringified empty array.
+
+### `listChapters(manga_id: string): Array<Chapter>`
+
+This function is called by Mango when the user chooses a manga to view its chapters, and `manga_id` is the ID of the selected manga. It should return a JSON stringified array of `Chapter`s within the manga.
+
+### `selectChapters(id: string): Chapter`
+
+This function is called by Mango when it starts to download the chapter with `id`, and it should return a JSON stringified `Chapter` matching the ID.
+
+### `nextPage(): Page`
+
+This function is called by Mango when it starts to download a page of the selected chapter, and it should return a JSON stringified `Page`. You can optionally include the `headers` field in the `Page` object to instruct Mango to use the headers when downloading the page.
+
+### `newChapters(manga_id: string, after_timestamp: number): Array<Chapter>`
+
+This function is optional. When it is defined, the users will be able to subscribe to some manga in your plugin. Mango will call this method periodically to check for new chapter in the manga, and any chapter returned will be added to the download queue.
+
+The function should return a JSON stringified array of `Chapter`s. `manga_id` is the ID of the manga, and `after_timestamp` is a unix timestamp. Your implementation of this function should check for new chapters released AFTER the specified timestamp. If no new chapters are available, return a JSON stringified empty array.
