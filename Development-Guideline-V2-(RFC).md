@@ -247,3 +247,15 @@ This function is optional. When it is defined, the users will be able to subscri
 The function should return a JSON stringified array of `Chapter`s. `manga_id` is the ID of the manga, and `after_timestamp` is a unix timestamp. Your implementation of this function should check for new chapters released AFTER the specified timestamp. If no new chapters are available, return a JSON stringified empty array.
 
 ## `info.json`
+
+This JSON file contains the metadata of the plugin. It must contain the following fields: 
+
+- `id`: The ID of the plugin. It should contain only alphanumerical characters and underlines. In principle, it should be identical to the plugin folder name.
+- `title`: The human-readable title of the plugin.
+- `placeholder`: The placeholder text to be displayed on the input field on the plugin download page.
+- `wait_seconds`: The number of seconds to wait before downloading the next page.
+
+Optionally you can include the following fields
+
+- `api_version`: The API version to use. Since you are reading the development guideline for v2, you probably want to put `2` in this field. If this field is undefined, Mango would treat it as a v1 plugin.
+- `settings`: An object containing settings that can be modified by users. You can retrieve the content using the `mango.settings()` helper function.
