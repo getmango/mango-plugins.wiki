@@ -206,3 +206,16 @@ var token = myAwesomeLoginFunction(settings.username, settings.password);
 - `mango.raise(msg)`
 
 This function raises an exception with error message `msg` in the upstream Crystal method.
+
+## `index.js`
+
+This file defines the logic of your plugin. You must define the following functions in `index.js`:
+
+- `searchManga(query: string): Array<Manga>`
+- `listChapters(manga_id: string): Array<Chapter>`
+- `selectChapters(id: string): Chapter`
+- `nextPage(): Page`
+
+And optionally you can define the following functions
+
+- `newChapters(manga_id: string, after_timestamp: number): Array<Chapter>`
