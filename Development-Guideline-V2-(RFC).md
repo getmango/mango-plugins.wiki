@@ -14,7 +14,7 @@ Thanks to [Duktape](https://github.com/svaarala/duktape) and [duktape.cr](https:
 
 ## Types
 
-A type is a JavaScript object with required and optional properties. Here we define some types that will be used through out this documentation.
+A type is a JavaScript object with required and optional properties. Here we define some types that will be used throughout this documentation.
 
 `Manga`
 
@@ -245,3 +245,5 @@ This function is called by Mango when it starts to download a page of the select
 This function is optional. When it is defined, the users will be able to subscribe to some manga in your plugin. Mango will call this method periodically to check for new chapter in the manga, and any chapter returned will be added to the download queue.
 
 The function should return a JSON stringified array of `Chapter`s. `manga_id` is the ID of the manga, and `after_timestamp` is a unix timestamp. Your implementation of this function should check for new chapters released AFTER the specified timestamp. If no new chapters are available, return a JSON stringified empty array.
+
+## `info.json`
