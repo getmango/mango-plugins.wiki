@@ -219,3 +219,6 @@ This file defines the logic of your plugin. You must define the following functi
 And optionally you can define the following functions
 
 - `newChapters(manga_id: string, after_timestamp: number): Array<Chapter>`
+
+Note that the returned values from these functions must be JSON stringified. We will now go through the functions in detail here.
+
