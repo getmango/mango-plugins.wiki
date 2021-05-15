@@ -233,7 +233,7 @@ This function is called by Mango when the user searches something on the downloa
 
 This function is called by Mango when the user chooses a manga to view its chapters, and `manga_id` is the ID of the selected manga. It should return a JSON stringified array of `Chapter`s within the manga.
 
-### `selectChapters(id: string): Chapter`
+### `selectChapter(id: string): Chapter`
 
 This function is called by Mango when it starts to download the chapter with `id`, and it should return a JSON stringified `Chapter` matching the ID.
 
