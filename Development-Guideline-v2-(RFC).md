@@ -214,7 +214,7 @@ This file defines the logic of your plugin. You must define the following functi
 
 - `searchManga(query: string): Array<Manga>`
 - `listChapters(manga_id: string): Array<Chapter>`
-- `selectChapters(id: string): Chapter`
+- `selectChapter(id: string): Chapter`
 - `nextPage(): Page`
 
 And optionally you can define the following functions
