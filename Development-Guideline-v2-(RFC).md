@@ -258,4 +258,4 @@ This JSON file contains the metadata of the plugin. It must contain the followin
 Optionally you can include the following fields
 
 - `api_version`: The API version to use. Since you are reading the development guideline for v2, you probably want to put `2` in this field. If this field is undefined, Mango would treat it as a [v1 plugin](https://github.com/hkalexling/mango-plugins/wiki/Development-Guideline).
-- `settings`: An object containing settings that can be modified by users. You can retrieve the content using the `mango.settings()` helper function.
+- `settings`: A read-only object containing settings that can be modified by users. You can retrieve the content using the `mango.settings()` helper function. Each value in the object should be either a string or null.
