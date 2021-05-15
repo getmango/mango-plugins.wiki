@@ -185,22 +185,23 @@ var token = mango.storage('login-token');
 mango.storage('heyo'); // undefined
 ```
 
-- `mango.settings()`
+- `mango.settings(key)`
 
-This function returns the `settings` property defined in `info.json`. An empty object is returned when the property is not defined. For example, in your plugin's README, you may ask the user to paste their credentials for a website into the `settings` property, and in your script you can load the credentials with this function and perform authentication.
+This function retrieves the value for `key` as defined in the `settings` property in `info.json`. It returns `undefined` when the key doesn't exist, or when the value is `null`. For example, in your plugin's README, you may ask the user to paste their credentials for a website into the `settings` property, and in your script you can load the credentials with this function and perform authentication.
 
 Usage:
 
 ```js
-var settings = mango.settings();
+var username = mango.settings('username');
+var password = mango.settings('password');
 
-if (!settings.username || !settings.password) {
+if (username || password) {
   // error handling
   // ...
 }
 
 // Use the values defined in settings
-var token = myAwesomeLoginFunction(settings.username, settings.password);
+var token = myAwesomeLoginFunction(username, password);
 ```
 
 - `mango.raise(msg)`
