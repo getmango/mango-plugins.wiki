@@ -195,7 +195,7 @@ Usage:
 var username = mango.settings('username');
 var password = mango.settings('password');
 
-if (username || password) {
+if (!username || !password) {
   // error handling
   // ...
 }
